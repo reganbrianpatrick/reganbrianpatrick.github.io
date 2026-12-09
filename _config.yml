@@ -1,23 +1,26 @@
 #-------------------------------
-# General Site Settings
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://eightlake.com" # the base hostname & protocol for your site, e.g. http://example.com
-
+# eightlake.com — Brian Regan
+# Built by GitHub Pages (legacy Jekyll build) from the `deploy` branch.
+# Workflow: dev -> main -> deploy. Do not remove the CNAME file.
+#-------------------------------
+title: Brian Regan
+description: General Partner investing in technology for credit unions. Previously co-founder of Strake and finance & product strategy at VMware Carbon Black.
+url: "https://eightlake.com"
+baseurl: ""
 
 #-------------------------------
-# Build Settings
+# Build settings
 markdown: kramdown
-permalink: /:title
+kramdown:
+  input: GFM
+  hard_wrap: false
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
+  - jekyll-redirect-from
 
-paginate: 6
-paginate_path: "/page/:num"
+# Post URLs are /<slug> — keep this so existing links keep working.
+permalink: /:title
 
-
-#-------------------------------
-# Collections
 collections:
   pages:
     output: true
@@ -25,19 +28,10 @@ collections:
   posts:
     output: true
     permalink: /:slug
-  authors:
-    output: true
-    permalink: /:name
 
-# Pages Path
 defaults:
   - scope:
       path: ""
-    values:
-      layout: "default"
-  - scope:
-      path: ""
-      type: "pages"
     values:
       layout: "page"
   - scope:
@@ -45,12 +39,14 @@ defaults:
       type: "posts"
     values:
       layout: "post"
-  - scope:
-      path: ""
-      type: "authors"
-    values:
-      layout: "author"
 
-sass:
-  sass_dir: _sass
-  style: compressed
+exclude:
+  - _design
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+redirect_from:
+  json: false

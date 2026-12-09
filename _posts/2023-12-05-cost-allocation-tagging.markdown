@@ -1,8 +1,8 @@
 ---
 layout: post
 title: Cost Allocation Tagging
-description: An idea we’ve pushed forward pretty consistently is that cost management in the cloud is a complex endeavor, and actions must be taken if you want to avoid surprises by the time you receive your monthly bill.
-date: 2023-12-01 12:00:00
+description: "Cost management in the cloud is a complex endeavor, and actions must be taken if you want to avoid surprises when you receive your monthly bill."
+date: 2023-12-05 12:00:00 +0300
 author: admin
 image: '/images/cost-allocation-tagging.jpg'
 image_caption: 'Cost Allocation Tagging in AWS'

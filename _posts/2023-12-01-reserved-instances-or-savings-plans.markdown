@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Reserved Instances or Savings Plans
-description: Cost optimization is one of the pillars for the efficient usage of AWS. However, inspecting and understanding AWS billing reports can be a challenging task. This is true whether your company embraced the cloud from the start or if you just began migrating your projects.
+description: "Cost optimization is a pillar of efficient AWS usage. However, inspecting and understanding AWS billing reports can be a challenging task."
 date: 2023-12-01 12:00:00 +0300
 author: admin
 image: '/images/ri-sp.jpg'

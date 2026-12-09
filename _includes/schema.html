@@ -1,0 +1,26 @@
+{% assign s = site.data.settings %}{% if page.layout == "post" %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | strip_html | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "url": "{{ page.url | absolute_url }}",
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  {% if page.image %}"image": "{{ page.image | absolute_url }}",
+  {% endif %}"author": { "@type": "Person", "name": {{ s.name | jsonify }}, "url": "{{ '/' | absolute_url }}" }
+}
+</script>{% elsif page.url == "/" %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ s.name | jsonify }},
+  "url": "{{ '/' | absolute_url }}",
+  "jobTitle": {{ s.role | jsonify }},
+  "worksFor": { "@type": "Organization", "name": "Service Ventures", "url": "{{ s.fund_url }}" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bentley University" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Portland", "addressRegion": "ME", "addressCountry": "US" },
+  "sameAs": [ "{{ s.linkedin }}", "{{ s.substack }}" ]
+}
+</script>{% endif %}

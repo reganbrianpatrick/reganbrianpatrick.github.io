@@ -2,7 +2,7 @@
 layout: post
 title: Startup Finance for Founders
 description: Tools for founders to understand your burn rate and the financial impact of your decisions. 
-date: 2024-01-02 01:00:00 +0300
+date: 2024-01-02 12:00:00 +0300
 author: admin
 image: '/images/finance-2.jpg'
 image_caption: 'Screenshot from EightLake Finance Template. Availalbe for free download.'
@@ -17,8 +17,8 @@ When I co-founded Strake, I was lucky to have a background in finance and know h
 
 From my experience, having a founder who has finance experience is uncommon. Most teams rely on a "CFO as a Service" for financial planning, reporting, and other essential tasks like annual filings and taxes. These services can add a lot of value. Still, more is needed for founders to understand their finances and the financial impact of their operational decisions. To help founders understand their finances, I decided to share the finance template we used for planning at Strake and make it available for anyone to download and use for their planning purposes.
 
-[![Link to EightLake Startup Finance Template](/images/finance.jpg 'this is a test')](https://docs.google.com/spreadsheets/d/1QcsSqyllfEhHdKkIAQvv-cqf0MUkSZ--FYcRzD3nTSg/edit?usp=sharing)
-*To access the template, either click the image above or [click here](https://docs.google.com/spreadsheets/d/1QcsSqyllfEhHdKkIAQvv-cqf0MUkSZ--FYcRzD3nTSg/edit?usp=sharing).*
+[![Link to EightLake Startup Finance Template](/images/finance.jpg 'EightLake Startup Finance Template')](https://docs.google.com/spreadsheets/d/1QcsSqyllfEhHdKkIAQvv-cqf0MUkSZ--FYcRzD3nTSg/edit?usp=sharing)
+*To access the template, click the image above or [open the EightLake Finance Template](https://docs.google.com/spreadsheets/d/1QcsSqyllfEhHdKkIAQvv-cqf0MUkSZ--FYcRzD3nTSg/edit?usp=sharing).*
 <hr>
 
 # Getting Started.

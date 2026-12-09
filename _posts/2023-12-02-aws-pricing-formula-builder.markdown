@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Formula Building and Compare Functionality for AWS Pricing
-description: The AWS Pricing add-on for Google Sheets is a phenomenal tool for efficiently analyzing, forecasting, and optimizing your AWS costs. Its intuitive interface seamlessly integrates current AWS pricing information into your spreadsheets, allowing you to stay up-to-date with the latest cloud cost values, and simplifying cost management for multiple members of your organization.
+description: "The AWS Pricing add-on for Google Sheets is a phenomenal tool for efficiently analyzing, forecasting, and optimizing your AWS costs."
 date: 2023-12-02 12:00:00 +0300
 author: admin
 image: '/images/formula-builder.jpg'

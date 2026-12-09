@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AWS Cost and Usage Report Documentation
-description: The Cost and Usage Report is the standard report from AWS for customers to understand and manage their costs. TheCost and Usage Report drives most cloud cost management tools, including AWS Cost Explorer. This documentation will outline the essential fields in the Cost and Usage Report, explain how those fields can be used for cloud cost management, and provide sample values users can use to build queries based on usage in their accounts.
+description: "The Cost and Usage Report is the standard AWS report for managing costs. This documentation outlines its essential fields and how to use them."
 date: 2023-12-10 12:00:00 +0300
 author: admin
 image: '/images/cur.jpg'

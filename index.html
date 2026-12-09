@@ -1,12 +1,43 @@
 ---
 layout: default
-image: '/images/01-2.jpg'
+# Old theme pages (authors list, author profile, style guide, tags, pagination) forward here.
+redirect_from:
+  - /authors/
+  - /admin.html
+  - /elements/
+  - /tags/
+  - /page/2/
+  - /page/3/
 ---
+{% assign s = site.data.settings %}
+<h2 id="about">About</h2>
+<p>{{ s.about }}</p>
 
-{% include hero.html %}
+<h3 id="career">Career</h3>
+<table class="career">
+{% for c in site.data.career %}  <tr><td class="y">{{ c.years }}</td><td>{{ c.role }}{% if c.fund %} <a href="{{ s.fund_url }}">Service Ventures</a>{% endif %}{% if c.place %} — {{ c.place }}{% endif %}</td></tr>
+{% endfor %}</table>
 
-{% include blog.html %}
+<h3 id="investments">Investments</h3>
+<ul>
+{% for p in site.data.partners %}  <li><a href="{{ p.url }}">{{ p.name }}</a></li>
+{% endfor %}</ul>
 
-{% include pagination.html %}
+<h2 id="writing">Writing</h2>
+{% comment %}One list, newest first: Substack posts (from _data/substack.yml) and guides (from _posts) merged by date.{% endcomment %}
+{% assign rows = "" | split: "" %}
+{% for p in site.data.substack %}{% capture row %}{{ p.date | date: "%Y-%m-%d" }}^^{{ p.url }}^^{{ p.title }}{% endcapture %}{% assign rows = rows | push: row %}{% endfor %}
+{% for post in site.posts %}{% capture row %}{{ post.date | date: "%Y-%m-%d" }}^^{{ post.url | relative_url }}^^{{ post.title }}{% endcapture %}{% assign rows = rows | push: row %}{% endfor %}
+{% assign rows = rows | sort | reverse %}
+<ul>
+{% for row in rows %}{% assign f = row | split: "^^" %}  <li><a href="{{ f[1] }}">{{ f[2] }}</a> — {{ f[0] | date: "%B %-d, %Y" }}</li>
+{% endfor %}</ul>
 
-{% include tags-section.html %}
+{% assign products = site.data.products %}{% if products and products.size > 0 %}
+<h2 id="products">Products</h2>
+<ul>
+{% for p in products %}  <li><a href="{{ p.url }}">{{ p.title }}</a>{% if p.note %} — {{ p.note }}{% endif %}{% if p.date %} — {{ p.date | date: "%B %Y" }}{% endif %}</li>
+{% endfor %}</ul>
+{% endif %}
+<h2 id="contact">Contact</h2>
+<p>Email <a href="mailto:{{ s.email }}">{{ s.email }}</a> or find me on <a href="{{ s.linkedin }}">LinkedIn</a>.</p>

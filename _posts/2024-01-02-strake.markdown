@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false # removed from the site 2026-12; file kept for the record
 title: Strake
 description: Strake will be shutting down at the end of January 2024. This post is to share some details on our team, an update on our open source projects, and other developer content.
 date: 2024-01-02 01:00:00 +0300
