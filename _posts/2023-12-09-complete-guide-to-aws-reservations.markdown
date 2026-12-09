@@ -1,7 +1,7 @@
 ---
 layout: post
 title: A Complete Guide to AWS Reservations
-description: In this overview of AWS Reservations, we will discuss the most popular reservation products like Compute Savings Plans, EC2 Savings Plans, EC2 Reserved Instances, and RDS Reserved Instances. In addition, we will mention the other reservation products offered by AWS and where you can find more information on those products.
+description: "An overview of AWS Reservations: Compute Savings Plans, EC2 Savings Plans, EC2 Reserved Instances, RDS Reserved Instances, and other reservation products."
 date: 2023-12-09 12:00:00 +0300
 author: admin
 image: '/images/reservations.jpg'

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AWS Pricing Formulas for EC2 and EBS
-description: AWS Pricing by Strake is an open-source project that allows anyone to bring AWS Public pricing into Google Sheets using Strake's custom functions. To help the community get started with this project, Strake published several free templates to help engineers answer critical questions about AWS Pricing. Today, we will use Google Sheets templates to analyze Amazon EC2 Instance and EBS Pricing.
+description: "Use free Google Sheets templates from the open-source AWS Pricing project to analyze Amazon EC2 instance and EBS pricing."
 date: 2023-12-15 12:00:00 +0300
 author: admin
 image: '/images/aws-pricing-1.jpg'
