@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AWS Pricing for Google Sheets
-description: Strake, the AWS cost management platform built for engineers, is excited to announce that we have entered into an agreement with Mike Heffner to assume ownership and maintenance of the AWS Pricing add-on for Google Sheets.
+description: "Strake has agreed with Mike Heffner to take over ownership and maintenance of the AWS Pricing add-on for Google Sheets."
 date: 2023-12-14 12:00:00 +0300
 author: admin
 image: '/images/aws-pricing.jpg'

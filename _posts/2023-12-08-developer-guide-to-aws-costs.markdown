@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Developer's Guide to AWS Costs
-description: The Developer's Guide to AWS Costs is a project created and maintained by the team here at Strake. This project provides engineers with the code and insights to answer the most common AWS Cost questions using the Cost and Usage Report (CUR). The analysis is formatted as a series of 'guides' that focus on key AWS services and cost problems.
+description: "The Developer's Guide to AWS Costs gives engineers the code and insights to answer the most common AWS cost questions using the Cost and Usage Report."
 date: 2023-12-08 12:00:00 +0300
 author: admin
 image: '/images/dgac.jpg'

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AWS Cost Analysis - Amazon RDS Costs
-description: Amazon RDS is a managed database service that makes it easy to spin up, operate and scale relational databases to support any size production infrastructure. RDS is one of Amazon Web Services’ most utilized services and has a complicated billing structure encompassing instance running costs, data transfer costs, and provisioned IOPS and Storage. For more details about RDS, check out the AWS Documentation
+description: "Amazon RDS is one of AWS's most used services, with a complicated billing structure: instance costs, data transfer, and provisioned IOPS and storage."
 date: 2023-12-13 12:00:00 +0300
 author: admin
 image: '/images/rds.jpg'
