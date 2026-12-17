@@ -1,0 +1,13 @@
+{%- assign s = site.data.settings -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "{{ '/' | absolute_url }}#website",
+  "url": "{{ '/' | absolute_url }}",
+  "name": {{ s.name | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "inLanguage": "en-US",
+  "publisher": { "@id": "{{ '/' | absolute_url }}#brian" }
+}
+</script>

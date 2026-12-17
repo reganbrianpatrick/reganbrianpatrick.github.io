@@ -12,11 +12,10 @@ redirect_from:
 {% assign s = site.data.settings %}
 <h2 id="about">About</h2>
 <p>{{ s.about }}</p>
+{% include currently.html %}
 
 <h3 id="career">Career</h3>
-<table class="career">
-{% for c in site.data.career %}  <tr><td class="y">{{ c.years }}</td><td>{{ c.role }}{% if c.fund %} <a href="{{ s.fund_url }}">Service Ventures</a>{% endif %}{% if c.place %} — {{ c.place }}{% endif %}</td></tr>
-{% endfor %}</table>
+{% include career.html %}
 
 <h3 id="investments">Investments</h3>
 <ul>

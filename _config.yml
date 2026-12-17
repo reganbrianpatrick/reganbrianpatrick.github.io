@@ -4,6 +4,14 @@
 # Workflow: dev -> main -> deploy. Do not remove the CNAME file.
 #-------------------------------
 title: Brian Regan
+tagline: fintech and credit union venture investor
+lang: en_US
+author: Brian Regan
+social:
+  name: Brian Regan
+  links:
+    - https://www.linkedin.com/in/brianpatrickregan/
+    - https://serviceventures.substack.com
 description: General Partner investing in technology for credit unions. Previously co-founder of Strake and finance & product strategy at VMware Carbon Black.
 url: "https://eightlake.com"
 baseurl: ""
@@ -17,6 +25,7 @@ kramdown:
 plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
+  - jekyll-seo-tag
 
 # Post URLs are /<slug> — keep this so existing links keep working.
 permalink: /:title
@@ -47,6 +56,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - docs
+  - CLAUDE.md
+  - _import
 
 redirect_from:
   json: false

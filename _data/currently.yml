@@ -1,0 +1,7 @@
+# "Currently" block on the homepage and /about/ (replaces a /now/ page).
+# Update monthly. The block stays hidden on the homepage while items is empty.
+# Example item:
+#   - text: Building ...
+#     url: https://...        (optional)
+updated:
+items: []

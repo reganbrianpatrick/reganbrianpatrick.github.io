@@ -1,0 +1,21 @@
+{%- assign s = site.data.settings -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | strip_html | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "url": "{{ page.url | absolute_url }}",
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  {%- if page.image %}
+  "image": "{{ page.image | absolute_url }}",
+  {%- endif %}
+  {%- if page.topics and page.topics.size > 0 %}
+  "about": [{% for slug in page.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}{ "@type": "Thing", "name": {{ t.name | default: slug | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  {%- endif %}
+  "author": { "@type": "Person", "@id": "{{ '/' | absolute_url }}#brian", "name": {{ s.name | jsonify }}, "url": "{{ '/' | absolute_url }}" },
+  "publisher": { "@id": "{{ '/' | absolute_url }}#brian" }
+}
+</script>

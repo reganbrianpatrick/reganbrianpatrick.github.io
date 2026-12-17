@@ -1,0 +1,4 @@
+{%- assign s = site.data.settings -%}
+<table class="career">
+{% for c in site.data.career %}  <tr><td class="y">{{ c.years }}</td><td>{{ c.role }}{% if c.fund %} <a href="{{ s.fund_url }}">Service Ventures</a>{% endif %}{% if c.place %} — {{ c.place }}{% endif %}</td></tr>
+{% endfor %}</table>

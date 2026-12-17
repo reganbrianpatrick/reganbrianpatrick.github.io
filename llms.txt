@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign s = site.data.settings -%}
+# {{ s.name }}
+
+> {{ site.description }}
+
+{{ s.about }}
+
+## Pages
+
+- [About]({{ '/about/' | absolute_url }}): background, career and current work
+- [Disclosures]({{ '/disclosures/' | absolute_url }}): personal-opinion statement, employer relationship and payment policy
+- [Writing]({{ '/#writing' | absolute_url }}): every essay and guide, newest first
+- [RSS feed]({{ '/feed.xml' | absolute_url }})

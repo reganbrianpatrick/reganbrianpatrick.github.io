@@ -1,0 +1,16 @@
+{%- comment -%}
+  "Currently" block (L3), fed by _data/currently.yml.
+  Shows on the homepage only once the file has items, so the homepage is unchanged until then.
+  On /about/ an empty file shows a placeholder instead (include.placeholder=true).
+{%- endcomment -%}
+{%- assign cur = site.data.currently -%}
+{%- if cur.items and cur.items.size > 0 %}
+<h3 id="currently">Currently</h3>
+<ul>
+{% for i in cur.items %}  <li>{% if i.url %}<a href="{{ i.url }}">{{ i.text }}</a>{% else %}{{ i.text }}{% endif %}</li>
+{% endfor %}</ul>
+{% if cur.updated %}<p class="updated">Last updated {{ cur.updated | date: "%B %-d, %Y" }}</p>{% endif %}
+{%- elsif include.placeholder %}
+<h2 id="currently">Currently</h2>
+<p class="todo">TODO(brian): list the projects you are working on now, one line each, in _data/currently.yml, and set the "updated" date.</p>
+{%- endif %}

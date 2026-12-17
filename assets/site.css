@@ -48,3 +48,6 @@ footer p{font-size:14px;text-align:center}
   .pn{flex-direction:column}
   .pn .r{text-align:left}
 }
+/* Placeholder copy that Brian still has to write. Never ships: Phase 5 checks for TODO(brian). */
+.todo{background:#fff3b0;border-left:4px solid #e0b000;padding:6px 10px}
+.updated{font-size:14px;color:#555}
