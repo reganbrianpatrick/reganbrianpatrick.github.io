@@ -4,15 +4,15 @@
 # Workflow: dev -> main -> deploy. Do not remove the CNAME file.
 #-------------------------------
 title: Brian Regan
-tagline: fintech and credit union venture investor
+tagline: venture capitalist focused on fintech for credit unions
 lang: en_US
 author: Brian Regan
 social:
   name: Brian Regan
   links:
     - https://www.linkedin.com/in/brianpatrickregan/
-    - https://serviceventures.substack.com
-description: General Partner investing in technology for credit unions. Previously co-founder of Strake and finance & product strategy at VMware Carbon Black.
+    - https://service.vc
+description: Brian Regan is a General Partner at Service Ventures, investing in seed-stage fintech startups that work with credit unions and community banks.
 url: "https://eightlake.com"
 baseurl: ""
 
