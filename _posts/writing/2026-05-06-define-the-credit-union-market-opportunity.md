@@ -1,5 +1,6 @@
 ---
 title: "Define The Credit Union Market Opportunity"
+search_title: "How big is the credit union market?"
 description: "What does 4K+ credit unions mean to you?"
 date: 2026-05-06
 topics: [credit-unions, fintech]

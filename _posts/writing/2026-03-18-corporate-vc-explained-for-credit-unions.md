@@ -1,5 +1,6 @@
 ---
 title: "Corporate VC Explained: A Strategic Investment Model for Credit Unions"
+search_title: "Corporate venture capital (CVC) explained for credit unions"
 description: "TODO(brian): one or two sentences, under 155 characters, that answer this post title (Substack had no subtitle)."
 date: 2026-03-18
 topics: [venture-capital, credit-unions]

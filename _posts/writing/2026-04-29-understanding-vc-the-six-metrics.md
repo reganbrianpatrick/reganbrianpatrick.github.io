@@ -1,5 +1,6 @@
 ---
 title: "Understanding VC: The Six Metrics That Define Investment Outcomes"
+search_title: "Venture capital fund metrics explained: fees, carry, MOIC, TVPI, DPI and IRR"
 description: "TODO(brian): one or two sentences, under 155 characters, that answer the title of this part of the series (no Substack subtitle)."
 date: 2026-04-29
 topics: [venture-capital]

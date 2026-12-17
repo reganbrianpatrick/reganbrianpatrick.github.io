@@ -27,6 +27,13 @@
     {% assign seo_tail = seo_parts[1] | remove_first: seo_date_attr | remove_first: '/>' %}
     {% assign seo_tags = seo_parts[0] | append: seo_tail | replace: '<meta property="og:type" content="article" />', '<meta property="og:type" content="website" />' %}
   {% endif %}
+  {%- comment -%} N12: an optional search_title replaces the headline in the browser tab, search results and link previews; the visible headline stays as written. {%- endcomment -%}
+  {% if page.search_title %}
+    {% assign st_from = page.title | escape %}{% assign st_to = page.search_title | escape %}
+    {% capture a_from %}<title>{{ st_from }} |{% endcapture %}{% capture a_to %}<title>{{ st_to }} |{% endcapture %}
+    {% capture b_from %}content="{{ st_from }}"{% endcapture %}{% capture b_to %}content="{{ st_to }}"{% endcapture %}
+    {% assign seo_tags = seo_tags | replace: a_from, a_to | replace: b_from, b_to %}
+  {% endif %}
   {{ seo_tags | strip }}
   <link rel="alternate" type="application/rss+xml" title="{{ s.name }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
