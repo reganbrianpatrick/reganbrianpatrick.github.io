@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /developer-guide-to-aws-costs
 title: Developer's Guide to AWS Costs
 description: "The Developer's Guide to AWS Costs gives engineers the code and insights to answer the most common AWS cost questions using the Cost and Usage Report."
 date: 2023-12-08 12:00:00 +0300

@@ -1,14 +1,106 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  One post layout for every kind (L4): essay, research, interview, demo, guide.
+  Optional blocks appear only when their front matter is set. See docs/templates/ (local).
+{%- endcomment -%}
+{%- assign kind = site.data.kinds | where: "key", page.kind | first -%}
 <article>
   <h1 class="ptitle">{{ page.title }}</h1>
-  <p class="pdate">{{ page.date | date: "%B %-d, %Y" }}</p>
+  <p class="pdate">{% if page.edition %}{{ page.edition }} · {% endif %}{{ page.date | date: "%B %-d, %Y" }}{% if page.last_modified_at %}{% assign d1 = page.date | date: "%Y-%m-%d" %}{% assign d2 = page.last_modified_at | date: "%Y-%m-%d" %}{% if d1 != d2 %} · Updated {{ page.last_modified_at | date: "%B %-d, %Y" }}{% endif %}{% endif %}</p>
+  {%- if page.source == "service-ventures" %}
+  <p class="meta center">First published by Service Ventures on {% if page.original_url %}<a href="{{ page.original_url }}">{{ page.date | date: "%B %-d, %Y" }}</a>{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</p>
+  {%- endif %}
+  {%- if page.topics and page.topics.size > 0 %}
+  <p class="meta center">{% for slug in page.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}<a href="{{ '/topics/' | append: slug | append: '/' | relative_url }}">{{ t.name | default: slug }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  {%- endif %}
+
+  {%- if page.guest %}
+  <p class="meta center">With {{ page.guest }}{% if page.guest_role %}, {{ page.guest_role }}{% endif %}{% if page.duration %} · {{ page.duration | replace: "PT", "" | downcase }}{% endif %}</p>
+  {%- endif %}
+
+  {%- if page.key_points and page.key_points.size > 0 %}
+  <div class="keypoints">
+    <h2 id="key-points">Key points</h2>
+    <ul>
+    {%- for k in page.key_points %}
+      <li>{{ k | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+    {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+
+  {%- comment -%} Media: native players for direct audio/video files; otherwise a plain link. No third-party embeds. {%- endcomment -%}
+  {%- if page.audio_url %}
+  <p><audio controls preload="none" src="{{ page.audio_url }}"></audio><br><a href="{{ page.audio_url }}">Listen to the audio</a></p>
+  {%- endif %}
+  {%- if page.video_url %}
+    {%- assign vext = page.video_url | split: "?" | first | split: "." | last | downcase %}
+    {%- if vext == "mp4" or vext == "webm" %}
+  <p><video controls preload="none" src="{{ page.video_url }}"{% if page.image %} poster="{{ page.image | relative_url }}"{% endif %}></video><br><a href="{{ page.video_url }}">Watch the video</a></p>
+    {%- else %}
+  <p class="watch"><a href="{{ page.video_url }}">Watch the video</a></p>
+    {%- endif %}
+  {%- endif %}
+
   {{ content }}
+
+  {%- if page.questions and page.questions.size > 0 %}
+  <h2 id="questions">Questions people ask</h2>
+  {%- for q in page.questions %}
+  <h3>{{ q.q }}</h3>
+  {{ q.a | markdownify }}
+  {%- endfor %}
+  {%- endif %}
 </article>
+
+{%- if page.series %}
+  {%- assign series = site.data.series | where: "slug", page.series | first %}
+  {%- assign parts = site.posts | where: "series", page.series | reverse %}
+  {%- if parts.size > 1 %}
 <hr>
+<nav class="series">
+  <p><strong>{% if series.url %}<a href="{{ series.url | relative_url }}">{{ series.name | default: page.series }}</a>{% else %}{{ series.name | default: page.series }}{% endif %}</strong></p>
+  <ol>
+  {%- for p in parts %}
+    <li>{% if p.url == page.url %}{{ p.title }}{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}{% if p.edition %} ({{ p.edition }}){% endif %}</li>
+  {%- endfor %}
+  </ol>
+</nav>
+  {%- endif %}
+{%- endif %}
+
+{%- if page.topics and page.topics.size > 0 %}
+  {%- assign related = "" | split: "" %}
+  {%- for p in site.posts %}
+    {%- if related.size >= 3 %}{% break %}{% endif %}
+    {%- if p.url == page.url or p.archived %}{% continue %}{% endif %}
+    {%- if page.series and p.series == page.series %}{% continue %}{% endif %}
+    {%- for t in page.topics %}{% if p.topics contains t %}{% assign related = related | push: p %}{% break %}{% endif %}{% endfor %}
+  {%- endfor %}
+  {%- if related.size > 0 %}
+<hr>
+<h2 class="small">Related</h2>
+<ul>
+  {%- for p in related %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> — {{ p.date | date: "%B %-d, %Y" }}</li>
+  {%- endfor %}
+</ul>
+  {%- endif %}
+{%- endif %}
+
+<hr>
+{%- if page.archived %}
+  {%- comment -%} AWS guides: previous/next among the guides only. {%- endcomment -%}
+  {%- assign guides = site.posts | where: "kind", page.kind %}
+  {%- for p in guides %}{% if p.url == page.url %}{% assign gi = forloop.index0 %}{% endif %}{% endfor %}
+  {%- assign gnext = gi | minus: 1 %}{% assign gprev = gi | plus: 1 %}
 <div class="pn">
-  <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}</span>
-  <span class="r">{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}</span>
+  <span>{% if gprev < guides.size %}<a href="{{ guides[gprev].url | relative_url }}">← {{ guides[gprev].title }}</a>{% endif %}</span>
+  <span class="r">{% if gnext >= 0 %}<a href="{{ guides[gnext].url | relative_url }}">{{ guides[gnext].title }} →</a>{% endif %}</span>
 </div>
-<p class="center"><a href="{{ '/#writing' | relative_url }}">Back to Writing</a></p>
+<p class="center"><a href="{{ '/archive/aws/' | relative_url }}">All AWS cost guides</a> · <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a></p>
+{%- else %}
+<p class="center">{% if kind %}<a href="{{ kind.url | relative_url }}">All {{ kind.name | downcase }}</a> · {% endif %}<a href="{{ '/disclosures/' | relative_url }}">Disclosures</a></p>
+{%- endif %}

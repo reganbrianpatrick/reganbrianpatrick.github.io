@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /aws-pricing-for-google-sheets
 title: AWS Pricing for Google Sheets
 description: "Strake has agreed with Mike Heffner to take over ownership and maintenance of the AWS Pricing add-on for Google Sheets."
 date: 2023-12-14 12:00:00 +0300

@@ -1,0 +1,9 @@
+{%- comment -%} List of posts: title, date, description, topic links. include.posts = the posts. {%- endcomment -%}
+<ul class="plist">
+{%- for p in include.posts %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> — {{ p.date | date: "%B %-d, %Y" }}{% if p.edition %} · {{ p.edition }}{% endif %}
+    {%- if p.description %}<br><span class="desc">{{ p.description }}</span>{% endif %}
+    {%- if p.topics and p.topics.size > 0 %}<br><span class="tags">{% for slug in p.topics %}{% assign t = site.data.topics | where: "slug", slug | first %}<a href="{{ '/topics/' | append: slug | append: '/' | relative_url }}">{{ t.name | default: slug }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</span>{% endif %}
+  </li>
+{%- endfor %}
+</ul>

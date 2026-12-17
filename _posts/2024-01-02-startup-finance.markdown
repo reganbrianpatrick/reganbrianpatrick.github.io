@@ -1,5 +1,8 @@
 ---
 layout: post
+kind: essay
+source: personal
+permalink: /startup-finance
 title: Startup Finance for Founders
 description: Tools for founders to understand your burn rate and the financial impact of your decisions. 
 date: 2024-01-02 12:00:00 +0300

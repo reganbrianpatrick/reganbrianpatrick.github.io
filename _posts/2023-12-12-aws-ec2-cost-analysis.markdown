@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /aws-ec2-cost-analysis
 title: AWS Cost Analysis - Amazon EC2 Costs
 description: Elastic Compute Cloud (EC2) is the backbone of AWS. EC2 allows customers to access hundreds of different instance types across the globe in seconds.
 date: 2023-12-12 12:00:00 +0300

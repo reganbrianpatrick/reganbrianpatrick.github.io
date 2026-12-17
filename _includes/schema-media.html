@@ -1,0 +1,42 @@
+{%- comment -%} PodcastEpisode for interviews; VideoObject for demos with a video_url. {%- endcomment -%}
+{%- if page.kind == "interview" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastEpisode",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | strip_html | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  {%- if page.duration %}
+  "timeRequired": {{ page.duration | jsonify }},
+  {%- endif %}
+  {%- if page.audio_url or page.video_url %}
+  "associatedMedia": { "@type": "MediaObject", "contentUrl": {{ page.audio_url | default: page.video_url | jsonify }} },
+  {%- endif %}
+  {%- if page.guest %}
+  "contributor": { "@type": "Person", "name": {{ page.guest | jsonify }}{% if page.guest_role %}, "jobTitle": {{ page.guest_role | jsonify }}{% endif %} },
+  {%- endif %}
+  "partOfSeries": { "@type": "PodcastSeries", "name": "Founder interviews", "url": "{{ '/interviews/' | absolute_url }}" },
+  "author": { "@id": "{{ '/' | absolute_url }}#brian" }
+}
+</script>
+{%- elsif page.kind == "demo" and page.video_url %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | strip_html | jsonify }},
+  "uploadDate": "{{ page.date | date_to_xmlschema }}",
+  {%- if page.image %}
+  "thumbnailUrl": "{{ page.image | absolute_url }}",
+  {%- endif %}
+  {%- if page.duration %}
+  "duration": {{ page.duration | jsonify }},
+  {%- endif %}
+  "contentUrl": {{ page.video_url | jsonify }},
+  "url": "{{ page.url | absolute_url }}"
+}
+</script>
+{%- endif %}

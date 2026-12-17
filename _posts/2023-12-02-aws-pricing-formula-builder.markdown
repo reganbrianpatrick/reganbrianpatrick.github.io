@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /aws-pricing-formula-builder
 title: Formula Building and Compare Functionality for AWS Pricing
 description: "The AWS Pricing add-on for Google Sheets is a phenomenal tool for efficiently analyzing, forecasting, and optimizing your AWS costs."
 date: 2023-12-02 12:00:00 +0300

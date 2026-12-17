@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /cost-and-usage-report-setup
 title: AWS Cost and Usage Report Setup
 description: "How to set up IAM permissions for billing analysis, create a Cost and Usage Report (CUR), and set up a local analysis environment using SQLite3."
 date: 2023-12-11 12:00:00 +0300

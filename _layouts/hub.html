@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{%- comment -%}
+  One hub layout (L5) for topic hubs (page.topic) and section indexes (page.kind or page.archive_kind).
+  Archived posts appear only on an archive page.
+{%- endcomment -%}
+{%- assign live = site.posts | where_exp: "p", "p.archived != true" -%}
+<h1 class="ptitle">{{ page.title }}</h1>
+{%- if page.subtitle %}<p class="pdate">{{ page.subtitle }}</p>{% endif %}
+
+{%- if page.kind or page.show_topics %}
+  {%- comment -%} Row of topic links, only for topics that have posts. {%- endcomment -%}
+  {%- capture trow %}{% for t in site.data.topics %}{% assign n = live | where_exp: "p", "p.topics contains t.slug" %}{% if n.size > 0 %}<a href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a> · {% endif %}{% endfor %}{% endcapture %}
+  {%- assign trow = trow | strip %}
+  {%- if trow != "" %}<p class="meta center">{{ trow | remove_last: " ·" }}</p>{% endif %}
+{%- endif %}
+
+{{ content }}
+
+{%- if page.topic %}
+  {%- assign topic = site.data.topics | where: "slug", page.topic | first %}
+  {%- assign mine = live | where_exp: "p", "p.topics contains page.topic" %}
+  {%- assign start = mine | where: "featured", true %}
+  {%- if start.size > 0 %}
+<h2 id="start-here">Start here</h2>
+{% include post-list.html posts=start %}
+  {%- endif %}
+<h2 id="everything">Everything on this topic</h2>
+  {%- if mine.size == 0 %}
+<p>Nothing published on this topic yet.</p>
+  {%- else %}
+    {%- for k in site.data.kinds %}
+      {%- assign group = mine | where: "kind", k.key %}
+      {%- if group.size > 0 %}
+<h3>{{ k.name }}</h3>
+{% include post-list.html posts=group %}
+      {%- endif %}
+    {%- endfor %}
+  {%- endif %}
+  {%- if topic.related and topic.related.size > 0 %}
+<h2 id="related-topics">Related topics</h2>
+<ul>
+    {%- for slug in topic.related %}{% assign r = site.data.topics | where: "slug", slug | first %}
+  <li><a href="{{ '/topics/' | append: slug | append: '/' | relative_url }}">{{ r.name }}</a></li>
+    {%- endfor %}
+</ul>
+  {%- endif %}
+{%- elsif page.kind %}
+  {%- assign mine = live | where: "kind", page.kind %}
+  {%- if mine.size == 0 %}
+<p>Nothing published here yet.</p>
+  {%- else %}
+{% include post-list.html posts=mine %}
+  {%- endif %}
+{%- elsif page.archive_kind %}
+  {%- assign mine = site.posts | where: "kind", page.archive_kind %}
+{% include post-list.html posts=mine %}
+{%- endif %}

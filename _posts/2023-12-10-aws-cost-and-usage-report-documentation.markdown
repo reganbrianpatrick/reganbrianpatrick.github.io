@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /aws-cost-and-usage-report-documentation
 title: AWS Cost and Usage Report Documentation
 description: "The Cost and Usage Report is the standard AWS report for managing costs. This documentation outlines its essential fields and how to use them."
 date: 2023-12-10 12:00:00 +0300

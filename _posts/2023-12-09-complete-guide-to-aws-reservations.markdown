@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /complete-guide-to-aws-reservations
 title: A Complete Guide to AWS Reservations
 description: "An overview of AWS Reservations: Compute Savings Plans, EC2 Savings Plans, EC2 Reserved Instances, RDS Reserved Instances, and other reservation products."
 date: 2023-12-09 12:00:00 +0300

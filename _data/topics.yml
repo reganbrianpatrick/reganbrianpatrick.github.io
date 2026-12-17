@@ -1,0 +1,18 @@
+# Topics (N2–N5). Each entry needs a matching file in _topics/<slug>.md.
+# How to add one: docs/ADDING_A_TOPIC.md (local).
+- slug: venture-capital
+  name: Venture capital for credit unions
+  short: "TODO(brian): one-line definition of this topic."
+  related: [cusos, credit-unions]
+- slug: fintech
+  name: Fintech investing
+  short: "TODO(brian): one-line definition of this topic."
+  related: [venture-capital, credit-unions]
+- slug: credit-unions
+  name: Credit union strategy and technology
+  short: "TODO(brian): one-line definition of this topic."
+  related: [cusos, fintech]
+- slug: cusos
+  name: CUSO investing
+  short: "TODO(brian): one-line definition that spells out credit union service organization (CUSO)."
+  related: [credit-unions, venture-capital]

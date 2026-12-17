@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /aws-rds-cost-analysis
 title: AWS Cost Analysis - Amazon RDS Costs
 description: "Amazon RDS is one of AWS's most used services, with a complicated billing structure: instance costs, data transfer, and provisioned IOPS and storage."
 date: 2023-12-13 12:00:00 +0300

@@ -1,0 +1,5 @@
+# Series (a set of posts read in order). Posts join with `series: <slug>`.
+# url is set once the series has its own page.
+- slug: cu-venture-capital
+  name: "Credit union venture capital: a complete guide"
+  url:

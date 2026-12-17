@@ -37,6 +37,9 @@ collections:
   posts:
     output: true
     permalink: /:slug
+  topics:
+    output: true
+    permalink: /topics/:name/
 
 defaults:
   - scope:
@@ -48,6 +51,69 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+  # Content types (Phase 2): each _posts/<folder>/ gets its kind and URL.
+  # Drafts in _drafts/<folder>/ get the same, for local previews (--drafts).
+  - scope:
+      path: "_posts/writing"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "essay"
+      permalink: /writing/:title/
+  - scope:
+      path: "_drafts/writing"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "essay"
+      permalink: /writing/:title/
+  - scope:
+      path: "_posts/research"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "research"
+      permalink: /research/:title/
+  - scope:
+      path: "_drafts/research"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "research"
+      permalink: /research/:title/
+  - scope:
+      path: "_posts/interviews"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "interview"
+      permalink: /interviews/:title/
+  - scope:
+      path: "_drafts/interviews"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "interview"
+      permalink: /interviews/:title/
+  - scope:
+      path: "_posts/demos"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "demo"
+      permalink: /demos/:title/
+  - scope:
+      path: "_drafts/demos"
+      type: "posts"
+    values:
+      layout: "post"
+      kind: "demo"
+      permalink: /demos/:title/
+  - scope:
+      path: ""
+      type: "topics"
+    values:
+      layout: "hub"
 
 exclude:
   - _design

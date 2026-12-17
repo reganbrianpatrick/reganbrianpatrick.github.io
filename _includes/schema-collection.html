@@ -1,0 +1,19 @@
+{%- comment -%} CollectionPage for hubs and section indexes. {%- endcomment -%}
+{%- assign live = site.posts | where_exp: "p", "p.archived != true" -%}
+{%- if page.topic %}{% assign items = live | where_exp: "p", "p.topics contains page.topic" %}{% assign t = site.data.topics | where: "slug", page.topic | first %}
+{%- elsif page.kind %}{% assign items = live | where: "kind", page.kind %}
+{%- else %}{% assign items = site.posts | where: "kind", page.archive_kind %}{% endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  {%- if t %}
+  "about": { "@type": "Thing", "name": {{ t.name | jsonify }} },
+  {%- endif %}
+  "author": { "@id": "{{ '/' | absolute_url }}#brian" },
+  "mainEntity": { "@type": "ItemList", "itemListElement": [{% for p in items %}{ "@type": "ListItem", "position": {{ forloop.index }}, "url": "{{ p.url | absolute_url }}", "name": {{ p.title | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}] }
+}
+</script>

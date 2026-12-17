@@ -51,3 +51,16 @@ footer p{font-size:14px;text-align:center}
 /* Placeholder copy that Brian still has to write. Never ships: Phase 5 checks for TODO(brian). */
 .todo{background:#fff3b0;border-left:4px solid #e0b000;padding:6px 10px}
 .updated{font-size:14px;color:#555}
+
+/* Phase 2: post blocks, hubs and lists */
+.meta{font-size:15px;margin:0 0 10px}
+.keypoints{border:1px solid #999;padding:4px 14px 8px;margin:14px 0 18px}
+.keypoints h2{font-size:16px;margin:8px 0 4px}
+.plist li{margin:0 0 10px}
+.plist .desc{font-size:15px}
+.plist .tags{font-size:14px}
+h2.small{font-size:16px}
+.series ol{margin-top:0}
+audio,video{max-width:100%}
+.glossary dt{font-weight:bold;margin-top:12px}
+.glossary dd{margin:2px 0 0 0}

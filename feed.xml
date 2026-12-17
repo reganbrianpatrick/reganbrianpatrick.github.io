@@ -17,6 +17,10 @@ sitemap: false
       <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
       <link>{{ post.url | absolute_url }}</link>
       <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
+      {%- assign k = site.data.kinds | where: "key", post.kind | first %}{% if k %}
+      <category>{{ k.name | xml_escape }}</category>{% endif %}
+      {%- for slug in post.topics %}{% assign tp = site.data.topics | where: "slug", slug | first %}
+      <category>{{ tp.name | default: slug | xml_escape }}</category>{% endfor %}
     </item>
     {% endfor %}
   </channel>

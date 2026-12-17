@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /cost-allocation-tagging
 title: Cost Allocation Tagging
 description: "Cost management in the cloud is a complex endeavor, and actions must be taken if you want to avoid surprises when you receive your monthly bill."
 date: 2023-12-05 12:00:00 +0300

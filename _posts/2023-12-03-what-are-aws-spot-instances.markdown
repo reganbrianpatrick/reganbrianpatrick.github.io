@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /what-are-aws-spot-instances
 title: What Are AWS EC2 Spot Instances?
 description: "Spot instances are a purchasing model for EC2 that uses spare capacity for a fraction of the On Demand price. You can save up to 90%."
 date: 2023-12-03 12:00:00 +0300

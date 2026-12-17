@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /reserved-instances-or-savings-plans
 title: Reserved Instances or Savings Plans
 description: "Cost optimization is a pillar of efficient AWS usage. However, inspecting and understanding AWS billing reports can be a challenging task."
 date: 2023-12-01 12:00:00 +0300

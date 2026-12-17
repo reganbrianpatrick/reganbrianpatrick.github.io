@@ -1,0 +1,18 @@
+# Content types. Each lives in _posts/<folder>/ and is listed on its index page.
+# "guide" is the archived AWS cost guides; they keep their original URLs.
+- key: essay
+  folder: writing
+  name: Writing
+  url: /writing/
+- key: research
+  folder: research
+  name: Research
+  url: /research/
+- key: interview
+  folder: interviews
+  name: Founder interviews
+  url: /interviews/
+- key: demo
+  folder: demos
+  name: Credit union software demos
+  url: /demos/

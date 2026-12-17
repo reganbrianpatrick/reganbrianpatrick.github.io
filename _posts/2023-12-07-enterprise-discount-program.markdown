@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /enterprise-discount-program
 title: How to Negotiate an AWS Enterprise Discount Program (EDP)
 description: "The Enterprise Discount Program (EDP) gives enterprise customers a significant discount for a long-term commitment to AWS. It applies to most AWS services."
 date: 2023-12-07 12:00:00 +0300

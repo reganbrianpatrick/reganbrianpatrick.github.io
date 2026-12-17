@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /aws-ec2-ebs-formulas
 title: AWS Pricing Formulas for EC2 and EBS
 description: "Use free Google Sheets templates from the open-source AWS Pricing project to analyze Amazon EC2 instance and EBS pricing."
 date: 2023-12-15 12:00:00 +0300

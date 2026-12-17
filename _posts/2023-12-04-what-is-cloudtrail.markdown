@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /what-is-cloudtrail
 title: What is AWS CloudTrail?
 description: "AWS CloudTrail is a crucial governance and auditing tool for any company operating in the cloud. It records all activity in your AWS environments."
 date: 2023-12-04 12:00:00 +0300

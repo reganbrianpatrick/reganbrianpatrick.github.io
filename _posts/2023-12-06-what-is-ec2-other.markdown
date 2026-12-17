@@ -1,5 +1,9 @@
 ---
 layout: post
+kind: guide
+archived: true
+source: personal
+permalink: /what-is-ec2-other
 title: What is EC2-Other?
 description: "EC2-Other could be the second largest cost category on your AWS bill. Understand what you are billed for and how to isolate each cost within it."
 date: 2023-12-06 12:00:00 +0300

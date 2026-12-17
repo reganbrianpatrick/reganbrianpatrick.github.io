@@ -1,0 +1,7 @@
+# Glossary terms (L7), shown on /glossary/ with an anchor per term (/glossary/#<id>).
+# Add entries like:
+# - id: cuso
+#   term: Credit union service organization (CUSO)
+#   definition: "..."
+#   see: /topics/cusos/      # optional link
+[]

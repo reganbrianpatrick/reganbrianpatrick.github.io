@@ -1,4 +1,5 @@
-{%- comment -%} Structured data. Person on / and /about/, WebSite on /, BlogPosting on every post. {%- endcomment -%}
+{%- comment -%} Structured data. Person on / and /about/, WebSite on /, BlogPosting on every post (+ PodcastEpisode / VideoObject by kind), CollectionPage on hubs and section indexes. {%- endcomment -%}
 {%- if page.url == "/" or page.url == "/about/" %}{% include schema-person.html %}{% endif -%}
 {%- if page.url == "/" %}{% include schema-website.html %}{% endif -%}
-{%- if page.layout == "post" %}{% include schema-article.html %}{% endif -%}
+{%- if page.layout == "post" %}{% include schema-article.html %}{% include schema-media.html %}{% endif -%}
+{%- if page.layout == "hub" %}{% include schema-collection.html %}{% endif -%}

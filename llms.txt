@@ -14,5 +14,16 @@ sitemap: false
 
 - [About]({{ '/about/' | absolute_url }}): background, career and current work
 - [Disclosures]({{ '/disclosures/' | absolute_url }}): personal-opinion statement, employer relationship and payment policy
-- [Writing]({{ '/#writing' | absolute_url }}): every essay and guide, newest first
+{%- assign live = site.posts | where_exp: "p", "p.archived != true" %}
+{%- for k in site.data.kinds %}{% assign n = live | where: "kind", k.key %}{% if n.size > 0 %}
+- [{{ k.name }}]({{ k.url | absolute_url }}): {{ n.size }} {% if n.size == 1 %}piece{% else %}pieces{% endif %}, newest first{% endif %}{% endfor %}
+- [AWS cost guides]({{ '/archive/aws/' | absolute_url }}): archive of AWS cost guides from 2023 to 2024
+{%- if site.data.glossary.size > 0 %}
+- [Glossary]({{ '/glossary/' | absolute_url }}): definitions of terms used on the site{% endif %}
 - [RSS feed]({{ '/feed.xml' | absolute_url }})
+{%- capture hubs %}{% for t in site.data.topics %}{% assign n = live | where_exp: "p", "p.topics contains t.slug" %}{% if n.size > 0 %}
+- [{{ t.name }}]({{ '/topics/' | append: t.slug | append: '/' | absolute_url }}): {{ n.size }} {% if n.size == 1 %}piece{% else %}pieces{% endif %}{% endif %}{% endfor %}{% endcapture %}
+{%- if hubs != "" %}
+
+## Topics
+{{ hubs }}{% endif %}
