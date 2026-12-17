@@ -46,6 +46,7 @@ defaults:
       path: ""
     values:
       layout: "page"
+      image: /assets/share.png   # default link-preview image; a page's own `image` overrides it
   - scope:
       path: ""
       type: "posts"

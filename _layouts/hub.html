@@ -51,8 +51,8 @@ layout: default
   {%- if topic.related and topic.related.size > 0 %}
 <h2 id="related-topics">Related topics</h2>
 <ul>
-    {%- for slug in topic.related %}{% assign r = site.data.topics | where: "slug", slug | first %}
-  <li><a href="{{ '/topics/' | append: slug | append: '/' | relative_url }}">{{ r.name }}</a></li>
+    {%- for slug in topic.related %}{% assign r = site.data.topics | where: "slug", slug | first %}{% assign rn = live | where_exp: "p", "p.topics contains slug" %}{% if rn.size > 0 %}
+  <li><a href="{{ '/topics/' | append: slug | append: '/' | relative_url }}">{{ r.name }}</a></li>{% endif %}
     {%- endfor %}
 </ul>
   {%- endif %}

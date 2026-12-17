@@ -10,8 +10,15 @@ redirect_from:
   - /page/3/
 ---
 {% assign s = site.data.settings %}
+{%- assign live = site.posts | where_exp: "p", "p.archived != true" -%}
 <h2 id="about">About</h2>
-<p>{{ s.about }}</p>
+<p>{{ s.about }} <a href="{{ '/about/' | relative_url }}">More about me</a></p>
+{%- comment -%} Topic row: only topics with published posts. {%- endcomment -%}
+{%- assign tlinks = "" | split: "" %}
+{%- for t in site.data.topics %}{% assign n = live | where_exp: "p", "p.topics contains t.slug" %}{% if n.size > 0 %}{% capture a %}<a href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a>{% endcapture %}{% assign tlinks = tlinks | push: a %}{% endif %}{% endfor %}
+{%- if tlinks.size > 0 %}
+<p class="meta">Topics: {{ tlinks | join: " · " }}</p>
+{%- endif %}
 {% include currently.html %}
 
 <h3 id="career">Career</h3>
@@ -19,18 +26,27 @@ redirect_from:
 
 <h3 id="investments">Investments</h3>
 <ul>
-{% for p in site.data.partners %}  <li><a href="{{ p.url }}">{{ p.name }}</a></li>
+{% for p in site.data.partners %}  <li><a href="{{ '/investments/' | relative_url }}#{{ p.slug }}">{{ p.name }}</a></li>
 {% endfor %}</ul>
+<p class="meta"><a href="{{ '/investments/' | relative_url }}">All investments</a></p>
 
 <h2 id="writing">Writing</h2>
-{% comment %}One list, newest first: Substack posts (from _data/substack.yml) and guides (from _posts) merged by date.{% endcomment %}
-{% assign rows = "" | split: "" %}
-{% for p in site.data.substack %}{% capture row %}{{ p.date | date: "%Y-%m-%d" }}^^{{ p.url }}^^{{ p.title }}{% endcapture %}{% assign rows = rows | push: row %}{% endfor %}
-{% for post in site.posts %}{% capture row %}{{ post.date | date: "%Y-%m-%d" }}^^{{ post.url | relative_url }}^^{{ post.title }}{% endcapture %}{% assign rows = rows | push: row %}{% endfor %}
-{% assign rows = rows | sort | reverse %}
+{%- assign essays = live | where: "kind", "essay" %}
 <ul>
-{% for row in rows %}{% assign f = row | split: "^^" %}  <li><a href="{{ f[1] }}">{{ f[2] }}</a> — {{ f[0] | date: "%B %-d, %Y" }}</li>
+{% for post in essays limit:8 %}  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> — {{ post.date | date: "%B %-d, %Y" }}</li>
 {% endfor %}</ul>
+<p class="meta"><a href="{{ '/writing/' | relative_url }}">All writing</a> · <a href="{{ '/archive/aws/' | relative_url }}">Archive: AWS cost guides</a></p>
+{%- comment -%} Research, interviews and demos appear only once they have a published post. {%- endcomment -%}
+{%- for k in site.data.kinds %}{% if k.key == "essay" %}{% continue %}{% endif %}
+  {%- assign group = live | where: "kind", k.key %}
+  {%- if group.size > 0 %}
+<h2 id="{{ k.folder }}">{{ k.name }}</h2>
+<ul>
+{% for post in group limit:3 %}  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> — {{ post.date | date: "%B %-d, %Y" }}</li>
+{% endfor %}</ul>
+<p class="meta"><a href="{{ k.url | relative_url }}">All {{ k.name | downcase }}</a></p>
+  {%- endif %}
+{%- endfor %}
 
 {% assign products = site.data.products %}{% if products and products.size > 0 %}
 <h2 id="products">Products</h2>

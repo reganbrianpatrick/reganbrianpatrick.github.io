@@ -1,22 +1,41 @@
-# Portfolio partners shown on eightlake.com. Based on service.vc/partners, minus Posh AI and WealthCabinet (removed 2026-12-08 at Brian's request).
-# Listed alphabetically on the home page.
+# Portfolio companies (one source for the homepage list and /investments/).
+# Based on service.vc/partners, minus Posh AI and WealthCabinet (removed 2026-12-08 at Brian's request).
+# Listed alphabetically. Fields:
+#   slug         anchor on /investments/ (/investments/#<slug>); posts link a company with `companies: [<slug>]`
+#   description  one paragraph; the three filled in are copied verbatim from service.vc (data/portfolio.json)
+#   why_url      link to a "why we invested" post, where one exists
+# A company gets its own page (L2) once it has a "why we invested" note or two related posts.
 - name: Casap
+  slug: casap
   url: https://www.casaphq.com/
 - name: Confer
+  slug: confer
   url: https://www.conferlending.com/
 - name: Fias
+  slug: fias
   url: https://fias.io/
 - name: FileFlex
+  slug: fileflex
   url: https://fileflex.com/
 - name: Larky
+  slug: larky
   url: https://nudge.larky.com/
+  description: "Meet your account holders where they are and accomplish more, faster."
 - name: ModernFi
+  slug: modernfi
   url: https://modernfi.com/cuso
+  description: "Through ModernFi CUSO, credit unions of all sizes and designations can provide accounts with millions in extended NCUA insurance to attract and retain large-value members."
 - name: Saris AI
+  slug: saris-ai
   url: https://saris.ai/
+  why_url: /writing/why-service-ventures-invested-in-saris-ai/
 - name: ScribeUp
+  slug: scribeup
   url: https://scribeup.io/
+  description: "With ScribeUp CUSO, credit union clients drive banking primacy by offering members a subscription management experience embedded directly into online banking. Help your members find, track & manage all of their recurring bills, as a part of your credit union's offering."
 - name: Silvur
+  slug: silvur
   url: https://silvurinsurance.com/
 - name: Tablender
+  slug: tablender
   url: https://tablender.com/
