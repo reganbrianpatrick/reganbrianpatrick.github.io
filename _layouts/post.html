@@ -44,7 +44,9 @@ layout: default
     {%- endif %}
   {%- endif %}
 
+  <div class="body">
   {{ content }}
+  </div>
 
   {%- if page.questions and page.questions.size > 0 %}
   <h2 id="questions">Questions people ask</h2>
@@ -57,7 +59,7 @@ layout: default
 
 {%- if page.series %}
   {%- assign series = site.data.series | where: "slug", page.series | first %}
-  {%- assign parts = site.posts | where: "series", page.series | reverse %}
+  {%- assign parts = site.posts | where: "series", page.series | sort: "series_order" %}
   {%- if parts.size > 1 %}
 <hr>
 <nav class="series">

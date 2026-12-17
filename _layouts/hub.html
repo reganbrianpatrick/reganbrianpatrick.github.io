@@ -22,9 +22,19 @@ layout: default
   {%- assign topic = site.data.topics | where: "slug", page.topic | first %}
   {%- assign mine = live | where_exp: "p", "p.topics contains page.topic" %}
   {%- assign start = mine | where: "featured", true %}
-  {%- if start.size > 0 %}
+  {%- assign guides = site.data.series | where_exp: "s", "s.hubs contains page.topic" %}
+  {%- if start.size > 0 or guides.size > 0 %}
 <h2 id="start-here">Start here</h2>
+    {%- if guides.size > 0 %}
+<ul class="plist">
+      {%- for s in guides %}{% assign n = site.posts | where: "series", s.slug %}
+  <li><a href="{{ s.url | relative_url }}">{{ s.name }}</a> — a series of {{ n.size }} posts</li>
+      {%- endfor %}
+</ul>
+    {%- endif %}
+    {%- if start.size > 0 %}
 {% include post-list.html posts=start %}
+    {%- endif %}
   {%- endif %}
 <h2 id="everything">Everything on this topic</h2>
   {%- if mine.size == 0 %}
@@ -53,6 +63,13 @@ layout: default
   {%- else %}
 {% include post-list.html posts=mine %}
   {%- endif %}
+{%- elsif page.series %}
+  {%- assign mine = site.posts | where: "series", page.series | sort: "series_order" %}
+<ol class="plist">
+  {%- for p in mine %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> — {{ p.date | date: "%B %-d, %Y" }}{% if p.description %}<br><span class="desc">{{ p.description }}</span>{% endif %}</li>
+  {%- endfor %}
+</ol>
 {%- elsif page.archive_kind %}
   {%- assign mine = site.posts | where: "kind", page.archive_kind %}
 {% include post-list.html posts=mine %}

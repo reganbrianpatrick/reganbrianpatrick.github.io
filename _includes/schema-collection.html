@@ -2,6 +2,7 @@
 {%- assign live = site.posts | where_exp: "p", "p.archived != true" -%}
 {%- if page.topic %}{% assign items = live | where_exp: "p", "p.topics contains page.topic" %}{% assign t = site.data.topics | where: "slug", page.topic | first %}
 {%- elsif page.kind %}{% assign items = live | where: "kind", page.kind %}
+{%- elsif page.series %}{% assign items = site.posts | where: "series", page.series | sort: "series_order" %}
 {%- else %}{% assign items = site.posts | where: "kind", page.archive_kind %}{% endif -%}
 <script type="application/ld+json">
 {
