@@ -11,9 +11,9 @@ layout: default
 
 {%- if page.kind or page.show_topics %}
   {%- comment -%} Row of topic links, only for topics that have posts. {%- endcomment -%}
-  {%- capture trow %}{% for t in site.data.topics %}{% assign n = live | where_exp: "p", "p.topics contains t.slug" %}{% if n.size > 0 %}<a href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a> · {% endif %}{% endfor %}{% endcapture %}
-  {%- assign trow = trow | strip %}
-  {%- if trow != "" %}<p class="meta center">{{ trow | remove_last: " ·" }}</p>{% endif %}
+  {%- assign tlinks = "" | split: "" %}
+  {%- for t in site.data.topics %}{% assign n = live | where_exp: "p", "p.topics contains t.slug" %}{% if n.size > 0 %}{% capture a %}<a href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a>{% endcapture %}{% assign tlinks = tlinks | push: a %}{% endif %}{% endfor %}
+  {%- if tlinks.size > 0 %}<p class="meta center">Topics: {{ tlinks | join: " · " }}</p>{% endif %}
 {%- endif %}
 
 {{ content }}
