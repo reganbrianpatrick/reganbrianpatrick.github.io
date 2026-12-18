@@ -74,12 +74,21 @@ layout: default
 {%- endif %}
 
 {%- if page.topics and page.topics.size > 0 %}
+  {%- comment -%} Up to 3 posts, ranked by score = 2 x shared topics, +1 when both are (or both are not)
+      company pieces, so essays suggest essays and announcements suggest announcements. Newest first within a score. {%- endcomment -%}
   {%- assign related = "" | split: "" %}
-  {%- for p in site.posts %}
-    {%- if related.size >= 3 %}{% break %}{% endif %}
-    {%- if p.url == page.url or p.archived %}{% continue %}{% endif %}
-    {%- if page.series and p.series == page.series %}{% continue %}{% endif %}
-    {%- for t in page.topics %}{% if p.topics contains t %}{% assign related = related | push: p %}{% break %}{% endif %}{% endfor %}
+  {%- assign page_co = false %}{% if page.companies and page.companies.size > 0 %}{% assign page_co = true %}{% endif %}
+  {%- for target in (1..9) reversed %}
+    {%- for p in site.posts %}
+      {%- if related.size >= 3 %}{% break %}{% endif %}
+      {%- if p.url == page.url or p.archived %}{% continue %}{% endif %}
+      {%- if page.series and p.series == page.series %}{% continue %}{% endif %}
+      {%- assign shared = 0 %}{% for t in page.topics %}{% if p.topics contains t %}{% assign shared = shared | plus: 1 %}{% endif %}{% endfor %}
+      {%- if shared == 0 %}{% continue %}{% endif %}
+      {%- assign p_co = false %}{% if p.companies and p.companies.size > 0 %}{% assign p_co = true %}{% endif %}
+      {%- assign score = shared | times: 2 %}{% if p_co == page_co %}{% assign score = score | plus: 1 %}{% endif %}
+      {%- if score == target %}{% assign related = related | push: p %}{% endif %}
+    {%- endfor %}
   {%- endfor %}
   {%- if related.size > 0 %}
 <hr>
@@ -102,7 +111,7 @@ layout: default
   <span>{% if gprev < guides.size %}<a href="{{ guides[gprev].url | relative_url }}">← {{ guides[gprev].title }}</a>{% endif %}</span>
   <span class="r">{% if gnext >= 0 %}<a href="{{ guides[gnext].url | relative_url }}">{{ guides[gnext].title }} →</a>{% endif %}</span>
 </div>
-<p class="center"><a href="{{ '/archive/aws/' | relative_url }}">All AWS cost guides</a> · <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a></p>
+<p class="center"><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | cgi_escape }}">Share on LinkedIn</a> · <a href="{{ '/archive/aws/' | relative_url }}">All AWS cost guides</a> · <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a></p>
 {%- else %}
-<p class="center">{% if kind %}<a href="{{ kind.url | relative_url }}">All {{ kind.name | downcase }}</a> · {% endif %}<a href="{{ '/disclosures/' | relative_url }}">Disclosures</a></p>
+<p class="center"><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | cgi_escape }}">Share on LinkedIn</a> · {% if kind %}<a href="{{ kind.url | relative_url }}">All {{ kind.name | downcase }}</a> · {% endif %}<a href="{{ '/disclosures/' | relative_url }}">Disclosures</a></p>
 {%- endif %}

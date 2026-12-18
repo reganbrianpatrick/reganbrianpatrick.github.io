@@ -11,7 +11,7 @@
 #                Posts tagged `companies: [<slug>]` are added to "More on <name>" automatically.
 - name: Casap
   slug: casap
-  url: https://www.casaphq.com/
+  url: https://casap.ai/
 - name: Confer
   slug: confer
   url: https://www.conferlending.com/
