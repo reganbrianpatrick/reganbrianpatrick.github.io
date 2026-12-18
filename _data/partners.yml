@@ -3,14 +3,12 @@
 # Listed alphabetically. Fields:
 #   slug         anchor on /investments/ (/investments/#<slug>); posts link a company with `companies: [<slug>]`
 #   description  one paragraph; the three filled in are copied verbatim from service.vc (data/portfolio.json)
-#   why_url      link to a "why we invested" post, where one exists
-#   why          or: a few sentences on why, if there is no post (Brian's words only)
+#   why          "Why we invested": a few sentences of written text (Brian's words only)
 #   category     optional, e.g. "Deposits" or "Lending" (shown under the name)
 #   invested     optional year, e.g. 2025
 #   links        optional list of outside or on-site items, each with
 #                  type (Business case, Interview, Article, Press, Demo, Video), title, url, source
 #                Posts tagged `companies: [<slug>]` are added to "More on <name>" automatically.
-# A company gets its own page (L2) once it has a "why we invested" note or two related posts.
 - name: Casap
   slug: casap
   url: https://www.casaphq.com/
@@ -34,7 +32,6 @@
 - name: Saris AI
   slug: saris-ai
   url: https://saris.ai/
-  why_url: /writing/why-service-ventures-invested-in-saris-ai/
 - name: ScribeUp
   slug: scribeup
   url: https://scribeup.io/
