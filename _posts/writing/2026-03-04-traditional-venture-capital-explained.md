@@ -1,5 +1,6 @@
 ---
 title: "Traditional Venture Capital Explained: Fund Structure, Fees, and the Math Behind Returns"
+search_title: "How venture capital funds work: fees and returns"
 description: "Understanding how Venture Capital firms operate is the first step to choosing the right partner."
 date: 2026-03-04
 topics: [venture-capital]

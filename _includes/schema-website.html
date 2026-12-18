@@ -5,7 +5,8 @@
   "@type": "WebSite",
   "@id": "{{ '/' | absolute_url }}#website",
   "url": "{{ '/' | absolute_url }}",
-  "name": {{ s.name | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "alternateName": "eightlake.com",
   "description": {{ site.description | jsonify }},
   "inLanguage": "en-US",
   "publisher": { "@id": "{{ '/' | absolute_url }}#brian" }

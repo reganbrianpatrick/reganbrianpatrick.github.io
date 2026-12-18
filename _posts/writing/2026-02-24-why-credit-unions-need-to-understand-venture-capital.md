@@ -1,5 +1,6 @@
 ---
 title: "Why Credit Unions Need to Understand Venture Capital"
+search_title: "Venture capital for credit unions: why it matters"
 description: "Venture Capital can (should?) play a significant role in your credit union's innovation and financial strategy."
 date: 2026-02-24
 topics: [venture-capital, credit-unions]

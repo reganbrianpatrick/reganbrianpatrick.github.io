@@ -7,13 +7,13 @@
   {%- comment -%}
     jekyll-seo-tag writes the title, description, canonical, Open Graph and Twitter tags.
     Its own JSON-LD is dropped here; ours comes from _includes/schema.html.
-    Homepage title format (N1): "Brian Regan: fintech and credit union venture investor".
+    Homepage title format: "Brian Regan: <tagline> | Eightlake". Other pages: "<page> | Eightlake".
   {%- endcomment -%}
   {% capture seo_tags %}{% seo %}{% endcapture %}
   {% assign seo_tags = seo_tags | split: '<script type="application/ld+json">' | first %}
   {% if page.url == "/" %}
     {% assign home_title_from = site.title | append: " | " | append: site.tagline %}
-    {% assign home_title_to = site.title | append: ": " | append: site.tagline %}
+    {% assign home_title_to = s.name | append: ": " | append: site.tagline | append: " | " | append: site.title %}
     {% capture og_from %}<meta property="og:title" content="{{ site.title }}" />{% endcapture %}
     {% capture og_to %}<meta property="og:title" content="{{ home_title_to }}" />{% endcapture %}
     {% capture tw_from %}<meta property="twitter:title" content="{{ site.title }}" />{% endcapture %}
@@ -29,13 +29,17 @@
   {% endif %}
   {%- comment -%} N12: an optional search_title replaces the headline in the browser tab, search results and link previews; the visible headline stays as written. {%- endcomment -%}
   {% if page.search_title %}
-    {% assign st_from = page.title | escape %}{% assign st_to = page.search_title | escape %}
+    {%- comment -%} seo-tag may or may not apply smart quotes, so try the title both ways. {%- endcomment -%}
+    {% assign st_to = page.search_title | escape %}
+    {% assign st_plain = page.title | escape %}{% assign st_smart = page.title | smartify | escape %}
+    {% for st_i in (1..2) %}{% if forloop.first %}{% assign st_from = st_plain %}{% else %}{% assign st_from = st_smart %}{% endif %}
     {% capture a_from %}<title>{{ st_from }} |{% endcapture %}{% capture a_to %}<title>{{ st_to }} |{% endcapture %}
     {% capture b_from %}content="{{ st_from }}"{% endcapture %}{% capture b_to %}content="{{ st_to }}"{% endcapture %}
     {% assign seo_tags = seo_tags | replace: a_from, a_to | replace: b_from, b_to %}
+    {% endfor %}
   {% endif %}
   {{ seo_tags | strip }}
-  <link rel="alternate" type="application/rss+xml" title="{{ s.name }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   {% include schema.html %}

@@ -1,5 +1,6 @@
 ---
 title: "How to Evaluate Traditional VC Firms: A Credit Union’s Due Diligence Guide"
+search_title: "How credit unions should evaluate VC firms"
 description: "A simple guide for your leadership team to question whether a Traditional VC firm is right for you. Start with understanding the strategic fit and then dig into fund mechanics."
 date: 2026-03-11
 topics: [venture-capital, credit-unions]

@@ -4,7 +4,7 @@ permalink: /llms.txt
 sitemap: false
 ---
 {%- assign s = site.data.settings -%}
-# {{ s.name }}
+# {{ site.title }}: {{ s.name }} on {{ site.tagline }}
 
 > {{ site.description }}
 

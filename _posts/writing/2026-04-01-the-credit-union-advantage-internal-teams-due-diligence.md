@@ -1,5 +1,6 @@
 ---
 title: "The Credit Union Advantage: Why Internal Teams Are Your Greatest Due Diligence Asset"
+search_title: "Credit union due diligence: use your own teams"
 description: "Due diligence is more than protecting your company legally - it is a distinct advantage to identify industry disruptors."
 date: 2026-04-01
 topics: [credit-unions, venture-capital]

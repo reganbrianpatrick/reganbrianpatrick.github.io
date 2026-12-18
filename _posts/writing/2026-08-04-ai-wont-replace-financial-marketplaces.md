@@ -1,5 +1,6 @@
 ---
 title: "AI Won't Replace Financial Marketplaces. It Will Become One."
+search_title: "AI will become the next financial marketplace"
 description: "What NerdWallet's Q1 and LendingTree's Q2 tell credit union and community bank executives about the repricing of customer acquisition."
 date: 2026-08-04
 topics: [fintech]

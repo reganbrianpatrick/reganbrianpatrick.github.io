@@ -1,6 +1,6 @@
 {% assign s = site.data.settings %}<header>
-  <p class="name"><a href="{{ '/' | relative_url }}">{{ s.name | upcase }}</a></p>
-  <p class="sub">{{ s.role }}, <a href="{{ s.fund_url }}">Service Ventures</a> · {{ s.location }}</p>
+  {% if page.url == "/" %}<h1 class="name">{% else %}<p class="name">{% endif %}<a href="{{ '/' | relative_url }}">{{ site.title | upcase }}</a>{% if page.url == "/" %}</h1>{% else %}</p>{% endif %}
+  <p class="sub">{{ s.name }} · {{ s.role }}, <a href="{{ s.fund_url }}">Service Ventures</a> · {{ s.location }}</p>
   <hr>
   <nav>
     <a href="{{ '/about/' | relative_url }}">About</a> &nbsp;·&nbsp;

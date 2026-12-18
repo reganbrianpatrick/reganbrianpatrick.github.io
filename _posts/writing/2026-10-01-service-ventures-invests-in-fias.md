@@ -1,5 +1,6 @@
 ---
 title: "Service Ventures Invests in Fias to Launch AI Development and Monetization Platform"
+search_title: "Service Ventures invests in Fias AI platform"
 description: "Service Credit Union and Fias have partnered to launch a highly secure AI application marketplace platform, where anyone can easily create, deploy and monetize applications, and where end users keep a"
 date: 2026-10-01
 topics: [fintech, credit-unions]

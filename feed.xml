@@ -10,7 +10,8 @@ sitemap: false
     <link>{{ '/' | absolute_url }}</link>
     <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
-    {% for post in site.posts limit:20 %}
+    {% assign feed_posts = site.posts | where_exp: "p", "p.archived != true" %}
+    {% for post in feed_posts limit:20 %}
     <item>
       <title>{{ post.title | xml_escape }}</title>
       <description>{{ post.content | xml_escape }}</description>

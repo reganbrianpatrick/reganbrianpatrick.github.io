@@ -1,6 +1,6 @@
 ---
 title: "Press Release: Service Ventures & Qnext Corp."
-search_title: "Service Ventures and Qnext Corp. partner on zero trust data access (FileFlex)"
+search_title: "Service Ventures and Qnext partner on FileFlex"
 description: "Service Ventures and Qnext Corp. partner to bring Enterprise Zero Trust Data Access to the credit union industry through a newly created CUSO."
 date: 2026-09-25
 topics: [fintech]
