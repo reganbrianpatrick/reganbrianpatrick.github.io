@@ -64,3 +64,7 @@ h2.small{font-size:16px}
 audio,video{max-width:100%}
 .glossary dt{font-weight:bold;margin-top:12px}
 .glossary dd{margin:2px 0 0 0}
+.company{margin-bottom:28px}
+.clinks{list-style:none;padding-left:0;margin:4px 0}
+.clinks li{margin:4px 0}
+.ctype{display:inline-block;min-width:96px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555}
